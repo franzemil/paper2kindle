@@ -4,8 +4,9 @@
         "dockerfile": "Dockerfile",
         "context": ".."
     },
+    "runArgs": ["--network=host"],
     "containerEnv": {
-        "OLLAMA_HOST": "http://host.docker.internal:11434"
+        "OLLAMA_HOST": "http://localhost:11434"
     },
     "customizations": {
         "vscode": {
@@ -25,9 +26,7 @@
             }
         }
     },
-    "mounts": [
-        "source=${localWorkspaceFolder}/data,target=/data,type=bind"
-    ],
-    "postCreateCommand": "pip install -e .",
+    "mounts": ["source=${localWorkspaceFolder}/data,target=/data,type=bind"],
+    "postCreateCommand": "uv sync",
     "remoteUser": "root"
 }

@@ -9,7 +9,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 COPY pyproject.toml .
-RUN pip install --no-cache-dir .
-
-# Install ollama CLI for pulling models inside the container if needed
-RUN curl -fsSL https://ollama.com/install.sh | sh
+RUN pip install uv --no-cache-dir && uv sync
