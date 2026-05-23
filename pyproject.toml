@@ -1,0 +1,14 @@
+[project]
+name = "paper2kindle"
+version = "0.1.0"
+description = "Convert paper-format PDFs to clean Markdown / EPUB using OCR + LLM"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pymupdf>=1.24.0",
+    "pdf2image>=1.17.0",
+    "pytesseract>=0.3.10",
+    "Pillow>=10.0.0",
+    "ollama>=0.4.0",
+    "ebooklib>=0.18",
+]
